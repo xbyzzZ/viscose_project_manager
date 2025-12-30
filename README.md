@@ -57,42 +57,6 @@ npm run compile
 npm run watch
 ```
 
-## 打包插件
-
-```bash
-# 安装 vsce
-npm install -g @vscode/vsce
-
-# 打包
-vsce package
-```
-
-## 发布到市场
-
-详细的发布步骤请参考 [PUBLISH.md](./PUBLISH.md)
-
-快速发布步骤：
-
-1. **创建发布者账号**
-   - 访问 https://marketplace.visualstudio.com/manage
-   - 使用 Microsoft 账号登录并创建发布者
-
-2. **更新 package.json**
-   - 修改 `publisher` 字段为你的发布者 ID
-   - 更新 `repository`、`bugs`、`homepage` 字段（如果有 GitHub 仓库）
-
-3. **登录并发布**
-   ```bash
-   # 安装 vsce
-   npm install -g @vscode/vsce
-   
-   # 登录
-   vsce login your-publisher-name
-   
-   # 发布
-   vsce publish
-   ```
-
 ## 许可证
 
 MIT License - 详见 [LICENSE](./LICENSE) 文件
