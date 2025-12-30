@@ -1,0 +1,127 @@
+{
+  "name": "project-switcher",
+  "displayName": "项目切换器",
+  "description": "类似 PyCharm 的项目快速切换功能，支持侧边栏视图和快捷键切换",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "project",
+    "switcher",
+    "recent",
+    "history",
+    "workspace",
+    "folder",
+    "pycharm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xbyzzZ/viscose_project_manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xbyzzZ/viscose_project_manager/issues"
+  },
+  "homepage": "https://github.com/xbyzzZ/viscose_project_manager#readme",
+  "license": "MIT",
+  "icon": "resources/folder.svg",
+  "activationEvents": [
+    "onCommand:projectSwitcher.switchProject",
+    "onView:projectSwitcher.projectList"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "projectSwitcher",
+          "title": "项目切换器",
+          "icon": "resources/folder.svg"
+        }
+      ]
+    },
+    "views": {
+      "projectSwitcher": [
+        {
+          "id": "projectSwitcher.projectList",
+          "name": "最近项目",
+          "when": "true"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "projectSwitcher.switchProject",
+        "title": "切换项目"
+      },
+      {
+        "command": "projectSwitcher.openProject",
+        "title": "打开项目",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "projectSwitcher.removeProject",
+        "title": "从列表中移除",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "projectSwitcher.refreshProjects",
+        "title": "刷新",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "projectSwitcher.openNewFolder",
+        "title": "打开其他文件夹...",
+        "icon": "$(folder-opened)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "projectSwitcher.refreshProjects",
+          "when": "view == projectSwitcher.projectList",
+          "group": "navigation"
+        },
+        {
+          "command": "projectSwitcher.openNewFolder",
+          "when": "view == projectSwitcher.projectList",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "projectSwitcher.openProject",
+          "when": "view == projectSwitcher.projectList && viewItem == projectItem",
+          "group": "inline"
+        },
+        {
+          "command": "projectSwitcher.removeProject",
+          "when": "view == projectSwitcher.projectList && viewItem == projectItem",
+          "group": "inline"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "projectSwitcher.switchProject",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^4.9.0"
+  }
+}
+
